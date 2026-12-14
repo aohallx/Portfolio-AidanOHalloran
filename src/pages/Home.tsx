@@ -90,12 +90,16 @@ function HobbyPanel({
     return () => observer.disconnect()
   }, [gallery.length, hasGallery])
 
+  const isFullScreen = 'fullScreen' in hobby && hobby.fullScreen === true
+  const showsMusic = 'showMusic' in hobby && hobby.showMusic === true
+  const isMono = 'mono' in hobby && hobby.mono === true
+
   const panelClass = [
     styles.hobbyPanel,
     split ? styles.hobbyPanelSplitPane : '',
-    hobby.fullScreen ? styles.hobbyPanelFull : '',
-    hobby.showMusic ? styles.hobbyPanelMusic : '',
-    hobby.mono ? styles.hobbyPanelMono : '',
+    isFullScreen ? styles.hobbyPanelFull : '',
+    showsMusic ? styles.hobbyPanelMusic : '',
+    isMono ? styles.hobbyPanelMono : '',
     hobby.id === 'lacrosse' ? styles.hobbyPanelLacrosse : '',
     hasGallery ? styles.hobbyPanelStill : '',
   ]
@@ -164,7 +168,7 @@ function HobbyPanel({
       ) : null}
 
       <div className={styles.hobbyPanelInner}>
-        {hobby.fullScreen ? (
+        {isFullScreen ? (
           <header className={styles.hobbyIntroOnSurf}>
             <h2 className={styles.hobbyIntroTitle}>{site.beyond.title}</h2>
           </header>
@@ -178,7 +182,7 @@ function HobbyPanel({
           <SubtitleWithLinks text={hobby.subtitle} />
         ) : null}
 
-        {hobby.showMusic ? (
+        {showsMusic ? (
           <div className={styles.musicGrid} aria-label="Music demos">
             {site.beyond.musicDemos.map((demo) => (
               <HobbyMusicPlayer
