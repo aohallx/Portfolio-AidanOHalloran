@@ -14,8 +14,8 @@ export function HeroLanding() {
             className={styles.portrait}
             src={hero.portraitSrc}
             alt={hero.portraitAlt}
-            width={2750}
-            height={1536}
+            width={1024}
+            height={1024}
             fetchPriority="high"
             decoding="async"
           />

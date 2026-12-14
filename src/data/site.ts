@@ -6,6 +6,11 @@ export type HobbyMusic = {
   placeholder?: boolean
   coverArt: string
   coverAlt: string
+  /** Chrome-link a name inside the subtitle when present */
+  creditLink?: {
+    name: string
+    href: string
+  }
   links: {
     spotify?: string
     appleMusic?: string
@@ -21,7 +26,7 @@ export const site = {
     siteUrl: 'https://www.aidanohalloran.com',
     title: "Aidan O'Halloran | Data Engineer at Deloitte | Databricks, AWS, Python",
     description:
-      "Data Engineer at Deloitte Consulting LLP (GPS). Python, SQL, Databricks, AWS, ETL/ELT pipelines, and client-facing technical delivery. Based in Orlando, FL. Open to data engineering, solutions engineering, and sales engineering conversations.",
+      "Data Engineer, AI & Data Engineering Solutions at Deloitte Consulting LLP (GPS). Python, PySpark, SQL, Databricks, Delta Lake, AWS, and ETL/ELT pipelines. Based in Orlando, FL. Open to data engineering, solutions engineering, and sales engineering conversations.",
     keywords: [
       "Aidan O'Halloran",
       'data engineer',
@@ -72,13 +77,13 @@ export const site = {
     href: 'https://www.linkedin.com/in/aohallx/',
   },
   hero: {
-    portraitSrc: '/portrait.jpg?v=2',
-    portraitAlt: "Aidan O'Halloran — black and white portrait",
+    portraitSrc: '/portrait.jpg?v=4',
+    portraitAlt: "Aidan O'Halloran — professional portrait",
     titleDark: 'DATA',
     titleLight: 'ENGINEER',
     bioLocation: 'Based in Orlando, Florida.',
     bioMemo:
-      "I'm a Data Engineer at Deloitte, where I build cloud data pipelines with Python, SQL, Databricks, and AWS.",
+      "I'm a Data Engineer at Deloitte in AI & Data Engineering Solutions, building cloud pipelines with Python, SQL, Databricks, and AWS.",
     employerPrefix: '@',
   },
   projects: {
@@ -101,28 +106,25 @@ export const site = {
     title: 'What I do in my free time',
     hobbies: [
       {
+        id: 'surf',
+        label: 'Surfer / Surf Videographer',
+        image: '/hobbies/surf-beyond.jpg',
+        imageAlt: 'Aidan O\'Halloran surfing across open ocean swell',
+        fullScreen: true,
+        gallery: [
+          '/hobbies/surf-beyond.jpg',
+          '/hero/surf-a.jpg',
+          '/hobbies/surf-card.jpg',
+        ],
+        subtitle:
+          'I also build and run reefradar.com, free surf forecasts and trip planning.',
+      },
+      {
         id: 'guitarist',
         label: 'Guitarist in 3 bands',
         image: '/hobbies/guitar.png',
         imageAlt: 'Aidan O\'Halloran playing guitar live on stage',
-      },
-      {
-        id: 'film',
-        label: 'Film Composer / Producer',
-        image: '/hobbies/film-composer.png',
-        imageAlt: '5 Bison Lessons film score artwork with bison silhouette',
-      },
-      {
-        id: 'dev',
-        label: 'Video game & app dev',
-        image: '/hobbies/game-dev.png',
-        imageAlt: 'Unreal Engine game development through a sniper scope view',
-      },
-      {
-        id: 'surf',
-        label: 'Surfer',
-        image: '/hobbies/surf.png',
-        imageAlt: 'Two surfers walking on the beach with boards',
+        showMusic: true,
       },
       {
         id: 'lacrosse',
@@ -130,21 +132,29 @@ export const site = {
         image: '/hobbies/lacrosse.png',
         imageAlt: 'Lacrosse game action on the field',
       },
+      {
+        id: 'film',
+        label: 'Film Composer / Producer',
+        image: '/hobbies/film-composer.png',
+        imageAlt: '5 Bison Lessons film score artwork with bison silhouette',
+        split: 'left' as const,
+      },
+      {
+        id: 'dev',
+        label: 'Video game & app dev',
+        image: '/hobbies/game-dev.png',
+        imageAlt: 'Unreal Engine game development through a sniper scope view',
+        split: 'right' as const,
+      },
+      {
+        id: 'filmmaker',
+        label: 'Filmmaker / Editor',
+        image: '/hobbies/filmmaker.jpg',
+        imageAlt: 'Aidan O\'Halloran filming with a camera in the mountains',
+        mono: true,
+      },
     ],
     musicDemos: [
-      {
-        hobbyId: 'guitarist',
-        title: 'Invisible',
-        subtitle: 'Album · Guitarist/Writer',
-        previewSrc: '/audio/invisible-instrumental.mp3',
-        coverArt: '/hobbies/no-peace.png',
-        coverAlt: 'Invisible album artwork',
-        links: {
-          spotify:
-            'https://open.spotify.com/track/2w9h7lWJJvSqUlqrsmKi36?si=8f13434b16b043ca',
-          appleMusic: 'https://music.apple.com/us/album/no-peace/1795939341',
-        },
-      },
       {
         hobbyId: 'film',
         title: 'Lesson Five (Stagnant)',
@@ -167,7 +177,7 @@ export const site = {
         subtitle: 'Single · Writer/Producer',
         previewSrc: '/audio/conscious.wav',
         coverArt: '/hobbies/conscious.jpg',
-        coverAlt: 'Conscious single artwork by Aidan O\'Halloran',
+        coverAlt: "Conscious single artwork by Aidan O'Halloran",
         links: {
           spotify:
             'https://open.spotify.com/track/1UAF1kZCDOBX3Xs5olWbJW?si=b1562d6ff7e447ec',
@@ -177,11 +187,51 @@ export const site = {
       },
       {
         hobbyId: 'surf',
-        title: 'Releasing soon',
-        placeholder: true,
-        coverArt: '/hobbies/music-blank.svg',
-        coverAlt: 'Upcoming release artwork placeholder',
+        title: 'Closeout',
+        subtitle: 'Score for Victor Barsotti surf film',
+        previewSrc: '/audio/surf-51.wav',
+        coverArt: '/hobbies/surf-card.jpg',
+        coverAlt: 'Closeout surf film score artwork',
+        creditLink: {
+          name: 'Victor Barsotti',
+          href: 'https://www.youtube.com/@victorbarsotti3385/videos',
+        },
         links: {},
+      },
+      {
+        hobbyId: 'linkin',
+        title: 'On My Own',
+        subtitle: 'Demo · LinkedIn-inspired',
+        previewSrc: '/audio/sg-114-linkin.wav',
+        coverArt: '/hobbies/guitar.png',
+        coverAlt: 'On My Own demo artwork',
+        links: {},
+      },
+      {
+        hobbyId: 'jazz',
+        title: 'Fighting Fire',
+        subtitle: 'Score for Victor Barsotti commercial',
+        previewSrc: '/audio/jazz-13.wav',
+        coverArt: '/hobbies/fighting-fire.jpg',
+        coverAlt: 'Fighting Fire score artwork',
+        creditLink: {
+          name: 'Victor Barsotti',
+          href: 'https://www.youtube.com/@victorbarsotti3385/videos',
+        },
+        links: {},
+      },
+      {
+        hobbyId: 'guitarist',
+        title: 'Invisible',
+        subtitle: 'Album · Guitarist/Writer',
+        previewSrc: '/audio/invisible-instrumental.mp3',
+        coverArt: '/hobbies/no-peace.png',
+        coverAlt: 'Invisible album artwork',
+        links: {
+          spotify:
+            'https://open.spotify.com/track/2w9h7lWJJvSqUlqrsmKi36?si=8f13434b16b043ca',
+          appleMusic: 'https://music.apple.com/us/album/no-peace/1795939341',
+        },
       },
     ],
   },

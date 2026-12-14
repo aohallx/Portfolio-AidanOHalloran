@@ -4,108 +4,380 @@
   margin: 0 auto;
 }
 
-.beyond {
+.hobbyStack {
+  width: 100%;
   border-top: 1px solid var(--border);
-  text-align: center;
-  width: min(100% - 2rem, var(--max-width));
 }
 
-.beyondEyebrow {
+.hobbyIntroOnSurf {
+  margin: 0 0 clamp(1.5rem, 3.5vh, 2.25rem);
+}
+
+.hobbyIntroEyebrow {
+  margin: 0 0 0.55rem;
   font-family: var(--font-condensed);
   font-size: 0.8rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
-  margin: 0 0 1rem;
 }
 
-.beyondTitle {
+.hobbyIntroTitle {
+  margin: 0;
   font-family: var(--font-condensed);
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--sage);
-  margin: 0 0 2rem;
+  color: rgba(244, 242, 236, 0.92);
 }
 
-.hobbyGrid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(0.65rem, 1.5vw, 1.25rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hobbyCard {
+.hobbyPanel {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(22rem, 52vh, 34rem);
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-}
-
-.hobbyMedia {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: var(--radius);
+  align-items: flex-end;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
+  border-top: 1px solid var(--border);
 }
 
-.hobbyMedia img {
+.hobbyPanelFull {
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: flex-start;
+}
+
+.hobbyPanelMusic {
+  min-height: clamp(34rem, 78vh, 52rem);
+  align-items: stretch;
+}
+
+.hobbySplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: clamp(24rem, 56vh, 36rem);
+  border-top: 1px solid var(--border);
+}
+
+.hobbyPanelSplitPane {
+  min-height: 100%;
+  border-top: 0;
+}
+
+.hobbyPanelSplitPane + .hobbyPanelSplitPane {
+  border-left: 1px solid var(--border);
+}
+
+.hobbyPanelMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hobbyPanelShot,
+.hobbyPanelMedia > img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  object-position: center;
 }
 
-.hobbyLabel {
-  margin: 0.75rem 0 0;
-  text-align: center;
+.hobbyPanelMedia > img:not(.hobbyPanelShot) {
+  transform: scale(1.04);
+  animation: hobbyDrift 22s ease-in-out infinite alternate;
+}
+
+.hobbyPanelShot {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  transform: none;
+}
+
+.hobbyPanelShotActive {
+  opacity: 1;
+}
+
+.hobbyPanelStill .hobbyPanelShot {
+  transform: none;
+  animation: none;
+}
+
+.hobbyPanelMono .hobbyPanelShot,
+.hobbyPanelMono .hobbyPanelMedia > img {
+  object-position: 50% 40%;
+  filter: grayscale(1) contrast(1.18) brightness(0.92);
+}
+
+.hobbyPanelLacrosse .hobbyPanelShot,
+.hobbyPanelLacrosse .hobbyPanelMedia > img {
+  object-position: 50% 38%;
+}
+
+.surfArrows {
+  position: absolute;
+  top: 50%;
+  right: clamp(0.75rem, 2vw, 1.35rem);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transform: translateY(-50%);
+}
+
+.surfArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  background: rgba(10, 11, 13, 0.35);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.surfArrow:hover {
+  background: rgba(10, 11, 13, 0.55);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+
+.surfArrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.hobbyPanelMono .hobbyPanelMedia > img:not(.hobbyPanelShot) {
+  transform: scale(1.06);
+}
+
+.hobbyPanelVeil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 11, 13, 0.28) 0%,
+      rgba(10, 11, 13, 0.15) 35%,
+      rgba(10, 11, 13, 0.72) 100%
+    ),
+    linear-gradient(105deg, rgba(10, 11, 13, 0.45) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.hobbyPanelMusic .hobbyPanelVeil {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 11, 13, 0.55) 0%,
+      rgba(10, 11, 13, 0.42) 40%,
+      rgba(10, 11, 13, 0.82) 100%
+    ),
+    linear-gradient(105deg, rgba(10, 11, 13, 0.5) 0%, transparent 60%);
+}
+
+.hobbyPanelGrain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.hobbyPanelInner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2rem, var(--max-width));
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vh, 3.5rem) 0;
+  text-align: left;
+}
+
+.hobbyPanelFull .hobbyPanelInner {
+  width: min(100% - 2.5rem, 42rem);
+  margin: 0;
+  padding: calc(var(--nav-height) + 1.25rem) clamp(1.25rem, 4vw, 3rem) 2rem;
+}
+
+.hobbyPanelSplitPane .hobbyPanelInner {
+  width: min(100% - 2rem, 100%);
+  padding: clamp(2rem, 5vh, 2.75rem) clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.hobbyPanelMusic .hobbyPanelInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(1.5rem, 4vh, 2.25rem);
+  padding-top: clamp(3rem, 8vh, 4.5rem);
+  padding-bottom: clamp(2.5rem, 6vh, 3.5rem);
+}
+
+.hobbyPanelTitle {
+  margin: 0;
   font-family: var(--font-condensed);
-  font-size: clamp(0.62rem, 1.1vw, 0.78rem);
+  font-size: clamp(2rem, 5.5vw, 3.25rem);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--sage);
-  line-height: 1.25;
+  color: #fff;
+  line-height: 0.95;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hobbyPanelFull .hobbyPanelTitle {
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  max-width: 12ch;
+}
+
+.hobbyPanelSplitPane .hobbyPanelTitle {
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
   max-width: 14ch;
+}
+
+.hobbyPanelSubtitle {
+  margin: 0.85rem 0 0;
+  max-width: 36ch;
+  font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: rgba(244, 242, 236, 0.88);
+}
+
+.hobbyPanelLink {
+  font: inherit;
 }
 
 .musicGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.35rem, 2.5vw, 2rem);
+  gap: clamp(1rem, 2vw, 1.5rem);
   width: 100%;
-  max-width: var(--max-width);
-  margin: clamp(2.25rem, 5vw, 3rem) auto 0;
-  padding-top: clamp(1.75rem, 4vw, 2.25rem);
-  border-top: 1px solid var(--border);
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-@media (max-width: 960px) {
-  .hobbyGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@keyframes hobbyDrift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: scale(1.1) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobbyPanelMedia img {
+    animation: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .hobbySplit {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hobbyPanelSplitPane {
+    min-height: clamp(18rem, 48vh, 26rem);
+  }
+
+  .hobbyPanelSplitPane + .hobbyPanelSplitPane {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .hobbyPanelInner,
+  .hobbyPanelFull .hobbyPanelInner,
+  .hobbyPanelSplitPane .hobbyPanelInner,
+  .hobbyPanelMusic .hobbyPanelInner {
+    width: min(100% - 1.5rem, var(--max-width));
+    margin: 0 auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    text-align: center;
+    align-items: center;
+  }
+
+  .hobbyPanelFull {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hobbyPanelFull .hobbyPanelInner {
+    padding-top: calc(var(--nav-height) + 1.5rem);
+    padding-bottom: 4.5rem;
+  }
+
+  .hobbyIntroOnSurf {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hobbyPanelTitle,
+  .hobbyPanelFull .hobbyPanelTitle,
+  .hobbyPanelSplitPane .hobbyPanelTitle {
+    max-width: 16ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hobbyPanelSubtitle {
+    max-width: 32ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .surfArrows {
+    top: auto;
+    bottom: 1.15rem;
+    right: 50%;
+    flex-direction: row;
+    transform: translateX(50%);
+  }
+
+  .hobbyPanelMusic .hobbyPanelInner {
+    justify-content: flex-end;
+  }
+
+  .musicGrid {
+    text-align: left;
   }
 }
 
 @media (max-width: 640px) {
   .musicGrid {
     grid-template-columns: 1fr;
-    width: 100%;
-  }
-}
-
-@media (max-width: 720px) {
-  .hobbyGrid {
-    gap: 0.5rem;
   }
 
-  .hobbyLabel {
-    font-size: 0.58rem;
-    margin-top: 0.55rem;
+  .hobbyPanelFull .hobbyPanelTitle {
+    font-size: clamp(2.1rem, 11vw, 3.1rem);
+  }
+
+  .hobbyIntroTitle {
+    font-size: clamp(1.15rem, 5.5vw, 1.45rem);
+  }
+
+  .surfArrow {
+    width: 1.85rem;
+    height: 1.85rem;
+    font-size: 1.2rem;
   }
 }
 
@@ -166,4 +438,3 @@
   max-width: 18ch;
   line-height: 1.05;
 }
-

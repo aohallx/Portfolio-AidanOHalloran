@@ -204,7 +204,28 @@ export function HobbyMusicPlayer({
           <div className={styles.titleBlock}>
             <p className={styles.title}>{music.title}</p>
             {music.subtitle ? (
-              <p className={styles.subtitle}>{music.subtitle}</p>
+              <p className={styles.subtitle}>
+                {music.creditLink
+                  ? music.subtitle
+                      .split(new RegExp(`(${music.creditLink.name})`, 'i'))
+                      .map((part, index) =>
+                        part.toLowerCase() ===
+                        music.creditLink!.name.toLowerCase() ? (
+                          <a
+                            key={`${part}-${index}`}
+                            href={music.creditLink!.href}
+                            className={`chrome-link ${styles.creditLink}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {part}
+                          </a>
+                        ) : (
+                          part
+                        ),
+                      )
+                  : music.subtitle}
+              </p>
             ) : null}
           </div>
 

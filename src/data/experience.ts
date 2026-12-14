@@ -34,13 +34,13 @@ export const experiencePhases: ExperiencePhase[] = [
     roles: [
       {
         org: 'Deloitte Consulting LLP',
-        title: 'Data Engineer',
-        location: 'Lake Mary, FL',
+        title: 'Data Engineer, AI & Data Engineering Solutions',
+        location: 'Orlando, FL',
         summary: [
-          'Build ETL/ELT pipelines in Python, SQL, Databricks, and AWS for a federal housing client at Deloitte GPS.',
+          'Develop ETL/ELT pipelines with Python, PySpark, SQL, Databricks, Delta Lake, and Medallion architecture for Deloitte GPS.',
         ],
         details: [
-          'Support data modernization with automated validation, APIs, and CI/CD, working with senior engineers and federal stakeholders to turn requirements into reliable financial data solutions.',
+          'Built JDBC ingestion with schema evolution and automated validation, fixed Lakeflow/DLT failures and schema drift, and shipped nonproduction releases with Databricks Asset Bundles, pytest, and GitLab CI/CD.',
         ],
         logo: '/employers/deloitte.svg?v=2',
         logoAlt: 'Deloitte logo',
@@ -70,13 +70,13 @@ export const experiencePhases: ExperiencePhase[] = [
       },
       {
         org: 'Power Device Corporation',
-        title: 'Data Analyst & Semiconductor Test Technician',
+        title: 'Data Analyst',
         location: 'Bohemia, NY',
         summary: [
-          'Used Python and SQL to process 200+ devices a day, then walked engineers through what the data meant.',
+          'Built C++ and Python workflows to analyze thermal and electrical test data from 200+ semiconductor devices daily.',
         ],
         details: [
-          'Modeled schemas for 1,000+ raw metrics and translated statistical anomalies into design recommendations across three engineering teams.',
+          'Designed SQL schemas for 1,000+ test metrics and led briefings for 3+ engineering teams on failure trends and design optimization.',
         ],
         logo: '/employers/power-device.png?v=4',
         logoAlt: 'Power Device Corporation logo',
